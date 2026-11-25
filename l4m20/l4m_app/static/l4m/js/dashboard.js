@@ -52,10 +52,6 @@ window.addEventListener('DOMContentLoaded', event => {
         fillSeries($(this).children('option:selected').data().id);
     });
 
-    // $('#select_series').on('change', function () {
-    //     rankingDataTable.ajax.reload();
-    // });
-
      $('#view_live_btn').on('click', function() {
         rankingDataTable.ajax.reload();
     });
