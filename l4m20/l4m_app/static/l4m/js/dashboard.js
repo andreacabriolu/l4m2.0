@@ -45,14 +45,13 @@ window.addEventListener('DOMContentLoaded', event => {
     // const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 
     var main_league = $('#main_league').val();
-    // var my_main_league_series = $('#my_main_league_series').val();
     fillSeries(main_league);
 
     $('#select_comp').on('change', function() {
         fillSeries($(this).children('option:selected').data().id);
     });
 
-     $('#view_live_btn').on('click', function() {
+    $('#view_live_btn').on('click', function() {
         rankingDataTable.ajax.reload();
     });
 

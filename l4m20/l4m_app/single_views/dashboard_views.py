@@ -16,12 +16,11 @@ class DashboardView(LoginRequiredMixin, View):
     template_name = 'l4m/dashboard.html'
 
     def get(self,request):
-        main_league = competition.Competition.objects.filter(Name='Campionato')
-        all_campionato_series = U.get_all_series(competitionid=main_league[0].id)
 
         my_team = U.get_user_team(request.user.id)
         my_series = U.get_all_my_series(teamid=my_team['id'])
         my_competitions = U.get_my_competitions(my_series=my_series)
+        current_day = U.get_current_day()
         current_season = U.get_current_season()
 
         logo_path = my_team['LogoPath']
@@ -29,14 +28,21 @@ class DashboardView(LoginRequiredMixin, View):
         if len(my_series) <= 0 or len (my_competitions) <= 0:
             return HttpResponse('error: no series for the team')
 
+        main_league_competition = my_competitions.filter(Name='Campionato').first() #tolerable magic string
+
+        if main_league_competition is None:
+            return None
+
         params = {
-            'my_competitions' : my_competitions,
-            'main_league' : main_league[0],
-            'my_main_league_series' : my_series[0],
-            'day': U.get_current_day(),
-            'all_campionato_series': all_campionato_series,
+            'day': current_day,
+            'current_season': current_season.Name,
+            'my_team' : my_team,
             'logo_path': logo_path,
-            'season': current_season.Name,
+            
+            'main_league_data': DU.get_all_main_league_data(day=current_day, _competition=main_league_competition),
+            'other_leagues_data': DU.get_other_leagues_data(my_series=my_series),
+            # 'secondary_competitions_data': DU.get_secondary_competitions_data(day=current_day), TODO
+
         }
         
         return render(request, self.template_name, params)

@@ -13,6 +13,10 @@ import requests as req
 from .libs import *
 from .live_utilities import pick_worst_11
 
+def get_competition_by_series(series_id):
+    c_id = series.Series.objects.filter(id=series_id).values('Competition').first()['Competition']
+    return competition.Competition.objects.get(pk=c_id)
+
 def get_six_politico_items(day):
     suspended_cc = competition_calendar.CompetitionCalendar.objects.filter(
         Season__Active=True,
