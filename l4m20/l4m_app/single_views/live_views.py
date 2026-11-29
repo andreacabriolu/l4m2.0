@@ -217,6 +217,7 @@ class MyLiveView(LoginRequiredMixin, View):
                                           live_teams, 
                                           already_played_teams=already_played_teams, 
                                           my_teamid=myteam['id'], 
+                                          home=False,
                                           homeAway=_homeaway)
             
             if extratime_penalties: 
