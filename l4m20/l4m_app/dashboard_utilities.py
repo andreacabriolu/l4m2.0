@@ -80,3 +80,19 @@ def get_league_data(competition_id, series_id, day=1):
         lines.append(line)
 
     return lines
+
+def get_reminders(teamid, active_series, day=1):
+
+    if teamid is None:
+        return None
+
+    if len(active_series) == 0:
+        return None
+
+    reminders = {}
+
+    for s in active_series:
+        l = lineup.Lineup.objects.filter(Team_id=teamid, Series_id=s.id, Day=day).first()
+        reminders[U.get_competition_by_series(s.id).Name] = True if l is None else False
+
+    return reminders

@@ -1070,6 +1070,17 @@ def get_my_series_from_calendar(teamid, competitionid, day):
         ).values_list('Series', flat=True).distinct())
     )
 
+def get_all_my_lineup_series_from_calendar(teamid, day):
+    return series.Series.objects.filter(
+        Q(team=teamid) &
+        Q(id__in=matches_calendar.MatchesCalendar.objects.filter(
+            (Q(HomeTeam=teamid) | Q(AwayTeam=teamid)) &
+            Q(CompetitionCalendar__Competition__Lineup=True) &
+            Q(CompetitionCalendar__Day=day ) &
+            Q(CompetitionCalendar__Season__Active=True) 
+        ).values_list('Series', flat=True).distinct())
+    )
+
 def get_my_series(teamid, competitionid=1):
     return series.Series.objects.filter(Q(team=teamid) & Q(Competition=competitionid) & Q(Season__Active=True))
 
