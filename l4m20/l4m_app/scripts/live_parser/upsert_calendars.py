@@ -53,8 +53,8 @@ response_matches = requests.get(f"{url_base}/v4/competitions/2019/matches?season
 
 
 for match in response_matches.json()['matches']:
-    home_team = get_real_team_by_name(C.Mappings.TEAM_NAMES_MAPPING.get(match['homeTeam']['shortName'].strip().lower(), match['homeTeam']['shortName'].strip()))
-    away_team = get_real_team_by_name(C.Mappings.TEAM_NAMES_MAPPING.get(match['awayTeam']['shortName'].strip().lower(), match['awayTeam']['shortName'].strip()))
+    home_team = get_real_team_by_name(C.Mappings.TEAM_NAMES_CALENDAR_MAPPING.get(match['homeTeam']['shortName'].strip().lower(), match['homeTeam']['shortName'].strip()))
+    away_team = get_real_team_by_name(C.Mappings.TEAM_NAMES_CALENDAR_MAPPING.get(match['awayTeam']['shortName'].strip().lower(), match['awayTeam']['shortName'].strip()))
     real_match = real_calendar.Real_calendar.objects.filter(
         Q(RealTeamHome=home_team) & 
         Q(RealTeamAway=away_team) &
@@ -68,53 +68,6 @@ for match in response_matches.json()['matches']:
     
     real_match.save(update_fields=['Date', 'FT'])    
 
-    print (f"Updated match: {home_team} vs {away_team} on {real_match.Date}")
-
-
-pass
-
-ICS_URL = "https://www.matchesio.com/it/competition/serie-a-it/export/ics/"
-
-response = requests.get(
-    ICS_URL,
-    timeout=30
-)
-
-response.raise_for_status()
-
-ics_content = response.text
-
-calendar = Calendar.from_ical(ics_content)
-
-for event in calendar.walk("VEVENT"):
-    summary = event.get("SUMMARY")
-    dtstart = event.get("DTSTART").dt.astimezone(ZoneInfo(key='Europe/Rome'))
-    uid = event.get("UID")
-
-    now = django.utils.timezone.now()
-
-    if dtstart < now:
-        continue
-
-    teams = summary.split(" - ")
-
-    if len(teams) != 2:
-        continue
-
-    home_team = get_real_team_by_name(C.Mappings.TEAM_NAMES_MAPPING.get(teams[0].strip().lower(), teams[0].strip()))
-    away_team = get_real_team_by_name(C.Mappings.TEAM_NAMES_MAPPING.get(teams[1].strip().lower(), teams[1].strip()))
-    real_match = real_calendar.Real_calendar.objects.filter(
-        Q(RealTeamHome=home_team) & 
-        Q(RealTeamAway=away_team) &
-        Q(Season__Active=True)).first()
-
-    if real_match is None:
-        continue
-
-    real_match.Date = dtstart
-    
-    real_match.save(update_fields=['Date', 'FT'])    
-
-    # print (f"Updated match: {home_team} vs {away_team} on {dtstart.astimezone(ZoneInfo(key='Europe/Rome')).strftime('%d-%m-%Y alle %H:%M')}")
+    # print (f"Updated match: {home_team} vs {away_team} on {real_match.Date}")
 
 print("Calendars updated successfully.")
