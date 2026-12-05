@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Optional
 
+
 class Mappings:
     TEAM_NAMES_MAPPING = {
         "atalanta": "Atalanta",
@@ -140,12 +141,12 @@ class SendBetResult:
 @dataclass
 class SendBetReturnValues:
     bet_result: int
-    spent: Optional[int] = None
-    bet_id: Optional[int] = None
-    residual: Optional[int] = None
-    new_balance_for_bets: Optional[int] = None
-    n_carognate: Optional[int] = None
-    total: Optional[int] = None
+    spent: int | None = None
+    bet_id: int | None = None
+    residual: int | None = None
+    new_balance_for_bets: int | None = None
+    n_carognate: int | None = None
+    total: int | None = None
 
 class ErrorCodes:
     ALREADY_OFFICIAL = -1

@@ -1,7 +1,6 @@
 import os
 import sys
 from pathlib import Path
-from time import strptime
 
 CURRENT_FILE = Path(__file__).resolve()
 
@@ -22,17 +21,19 @@ os.environ.setdefault(
 )
 
 import django
+
 django.setup()
 
 from zoneinfo import ZoneInfo
-from icalendar import Calendar
+
 import requests
-from l4m_app.utilities import get_real_team_by_name
+from django.db.models import Q
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+
 import l4m20.constants as C
 from l4m_app.single_models import real_calendar
-from django.db.models import Q
-from django.utils.dateparse import parse_datetime
-from django.utils import timezone
+from l4m_app.utilities import get_real_team_by_name
 
 api_token = "b606d19c15e64b529f56c37ab8bd3db5"
 url_base = 'https://api.football-data.org'
