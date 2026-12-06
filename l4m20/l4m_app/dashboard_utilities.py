@@ -1,10 +1,10 @@
 
-from .models import *
-from django.db.models import Q
-from l4m20 import constants as C
-from .libs import *
-from . import utilities as U
 import json
+
+from . import utilities as U
+from .libs import *
+from .models import *
+
 
 def get_all_main_league_data(day=1, _competition=None):
 
@@ -26,7 +26,7 @@ def get_all_main_league_data(day=1, _competition=None):
             line = []
             for k,v in l.items():
                 line.append(team.Team.objects.get(pk=k).Name.upper())
-                for _,_v in v.items():
+                for _v in v.values():
                     line.append(float(_v)) 
             lines.append(line)
 
@@ -75,7 +75,7 @@ def get_league_data(competition_id, series_id, day=1):
         line = []
         for k,v in l.items():
             line.append(team.Team.objects.get(pk=k).Name.upper())
-            for _,_v in v.items():
+            for _v in v.values():
                 line.append(float(_v)) 
         lines.append(line)
 
@@ -93,6 +93,6 @@ def get_reminders(teamid, active_series, day=1):
 
     for s in active_series:
         l = lineup.Lineup.objects.filter(Team_id=teamid, Series_id=s.id, Day=day).first()
-        reminders[U.get_competition_by_series(s.id).Name] = True if l is None else False
+        reminders[U.get_competition_by_series(s.id).Name] = l is None
 
     return reminders

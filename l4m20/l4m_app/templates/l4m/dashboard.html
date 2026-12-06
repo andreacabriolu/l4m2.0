@@ -71,49 +71,122 @@
             <input type="hidden" id="main_league" value="{{main_league.id}}">
             <input type="hidden" id="my_main_league_series" value="{{my_main_league_series.id}}">
             <span class="rankings-title">CLASSIFICHE</span>
-            <div class="card mb-4">
-                <div class="card-header">
-                    <div class="top-table">
-                        <select class="form-select form-select-lg mb-3 form-select-selectors" id="select_comp">
-                            {% for comp in my_competitions %}
-                            <option value="{{comp}}" data-id="{{comp.id}}" {% if comp.id == main_league.id %} selected {% endif %}>{{comp.Name}}</option>
-                            {% endfor %}
-                        </select>
-                        <select class="form-select form-select-lg mb-3 form-select-series" id="select_series">
-                            {% for s in all_campionato_series %}
-                            <option value="{{s}}" data-id="{{s.id}}" {% if s.id == my_main_league_series.id %} selected {% endif %}>{{s.Name}}</option>
-                            {% endfor %}
-                        </select>
-                        <button type="button" class="btn btn-primary view-live-btn" id="view_live_btn">VISUALIZZA</button>
-                    </div>
-                    <div class="card shadow mb-4">
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-bordered stripe" id="rankingDataTable" width="100%" cellspacing="0">
-                                    <thead>
-                                        <tr class="h">
-                                            <th id="team_h_camp">Squadra</th>
-                                            <th id="team_p_h_camp">Punti</th>
-                                            <th>FantaPunti</th>
-                                            <th>PG</th>
-                                            <th>V</th>
-                                            <th>N</th>
-                                            <th>P</th>
-                                            <th>GF</th>
-                                            <th>GS</th>
-                                            <th>DR</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="rank-body">
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+            
+            <div class="championship-ranking-card">
+
+            <div class="championship-ranking-header">
+
+                <div>
+                    <span class="ranking-eyebrow">CAMPIONATO</span>
+                    <h2>Classifica generale</h2>
+                    <span class="ranking-description">
+                        Giornata {{ day }}
+                    </span>
                 </div>
+
+                <div class="ranking-controls">
+
+                    <!-- <select
+                        class="form-select ranking-competition-select"
+                        id="select_comp">
+
+                        {% for comp in my_competitions %}
+                        <option
+                            value="{{ comp.id }}"
+                            data-id="{{ comp.id }}"
+                            {% if comp.id == main_league.id %}selected{% endif %}>
+                            {{ comp.Name }}
+                        </option>
+                        {% endfor %}
+
+                    </select> -->
+
+                    <select id="select_series" hidden></select>
+
+                    <div
+                        id="rankingSeriesSwitch"
+                        class="ranking-series-switch"
+                        role="group"
+                        aria-label="Seleziona serie">
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn ranking-refresh-btn"
+                        id="view_live_btn"
+                        title="Aggiorna classifica">
+
+                        <i class="bi bi-arrow-clockwise"></i>
+                        <span>Aggiorna</span>
+
+                    </button>
+
+                </div>
+
             </div>
 
-            <div class="card mb-4 b11-rank">
+
+            <div class="ranking-toolbar">
+
+                <span id="rankingCount">
+                    Classifica
+                </span>
+
+                <span>
+                    Punteggio e statistiche
+                </span>
+
+            </div>
+
+
+            <div id="rankingLoading" class="ranking-loading" hidden>
+                <div class="spinner-border spinner-border-sm"></div>
+                <span>Caricamento classifica...</span>
+            </div>
+
+
+            <div id="rankingError" class="ranking-error" hidden>
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span id="rankingErrorMessage"></span>
+            </div>
+
+
+            <div class="ranking-table-header">
+
+                <span>#</span>
+                <span>Squadra</span>
+                <span>PT</span>
+
+                <div class="ranking-stats-header">
+                    <span>FP</span>
+                    <span>PG</span>
+                    <span>V</span>
+                    <span>N</span>
+                    <span>P</span>
+                    <span>GF</span>
+                    <span>GS</span>
+                    <span>DR</span>
+                </div>
+
+            </div>
+
+
+            <div
+                id="rankingList"
+                class="ranking-list"
+                aria-live="polite">
+            </div>
+
+
+            <div id="rankingEmpty" class="ranking-empty" hidden>
+                <i class="bi bi-bar-chart-line"></i>
+                <strong>Nessun risultato disponibile</strong>
+                <span>Non sono ancora presenti dati per questa classifica.</span>
+            </div>
+
+        </div>
+
+            <!-- <div class="card mb-4 b11-rank">
             <span class="rankings-title-dark">CLASSIFICA BEST 11</span>
                 <div class="card-header">
                     <div class="top-table">
@@ -136,7 +209,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </section>
 
 

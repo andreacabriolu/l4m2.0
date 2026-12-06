@@ -1,15 +1,15 @@
 
+import json
+
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
-from django.http import HttpResponse
-from django.contrib.auth.mixins import LoginRequiredMixin
-import json
-from django.db.models import Q
 
-from .. import utilities as U
 from .. import dashboard_utilities as DU
+from .. import utilities as U
 from ..models import *
-from l4m20 import constants as C
+
 
 class DashboardView(LoginRequiredMixin, View):
     #TODO: implement control on user passes test (https://docs.djangoproject.com/en/4.2/topics/auth/default/#limiting-access-to-logged-in-users-that-pass-a-test)
@@ -97,7 +97,6 @@ class RetrieveRankingInfoView(View):
     def post(self, request):
         c_id = request.POST['c_id']
         s_id = request.POST['s_id']
-        day = request.POST['day']
         
         _ranking = U.get_last_available_ranking(c_id, s_id)
 
@@ -110,7 +109,7 @@ class RetrieveRankingInfoView(View):
             line = []
             for k,v in l.items():
                 line.append(team.Team.objects.get(pk=k).Name.upper())
-                for _,_v in v.items():
+                for _v in v.values():
                     line.append(float(_v)) 
             lines.append(line)
 

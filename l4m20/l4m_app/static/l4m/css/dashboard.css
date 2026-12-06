@@ -360,3 +360,523 @@
         font-size: .9rem;
     }
 }
+
+/* =========================================================
+   CHAMPIONSHIP RANKING
+   ========================================================= */
+
+.championship-ranking-card {
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+
+    border-radius: 1rem;
+
+    background: var(--bs-body-bg, #212529);
+    border: 1px solid rgba(255,255,255,.07);
+    color: var(--bs-body-color, #fff);
+}
+
+
+/* HEADER */
+
+.championship-ranking-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    margin-bottom: 1.2rem;
+}
+
+.ranking-eyebrow {
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    opacity: .55;
+}
+
+.championship-ranking-header h2 {
+    margin: .15rem 0;
+
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.ranking-description {
+    font-size: .76rem;
+    opacity: .55;
+}
+
+
+/* CONTROLS */
+
+.ranking-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.ranking-competition-select {
+    width: auto;
+    min-width: 170px;
+    max-width: 230px;
+
+    color: inherit;
+    background-color: rgba(255,255,255,.045);
+    border-color: rgba(255,255,255,.1);
+
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.ranking-competition-select:focus {
+    border-color: rgba(255,255,255,.3);
+    box-shadow: none;
+}
+
+.ranking-series-switch {
+    display: flex;
+    gap: .2rem;
+
+    padding: .2rem;
+
+    border-radius: .65rem;
+    background: rgba(255,255,255,.045);
+}
+
+.ranking-series-btn {
+    min-height: 34px;
+    padding: 0 .85rem;
+
+    border: 0;
+    border-radius: .45rem;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: .72rem;
+    font-weight: 800;
+
+    opacity: .55;
+    transition: all .15s ease;
+}
+
+.ranking-series-btn:hover {
+    opacity: 1;
+    background: rgba(255,255,255,.06);
+}
+
+.ranking-series-btn.active {
+    opacity: 1;
+    background: rgba(255,255,255,.13);
+}
+
+.ranking-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+
+    min-height: 36px;
+    padding: 0 .75rem;
+
+    color: inherit;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.09);
+
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.ranking-refresh-btn:hover {
+    color: inherit;
+    background: rgba(255,255,255,.1);
+}
+
+.ranking-refresh-btn:disabled {
+    opacity: .4;
+}
+
+
+/* TOOLBAR */
+
+.ranking-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: .6rem;
+
+    font-size: .68rem;
+    opacity: .5;
+}
+
+
+/* TABLE HEADER */
+
+.ranking-table-header,
+.ranking-row {
+    display: grid;
+
+    grid-template-columns:
+        2.2rem
+        minmax(150px, 1fr)
+        4.1rem
+        repeat(8, minmax(2.5rem, 3.1rem));
+
+    align-items: center;
+    column-gap: .35rem;
+}
+
+.ranking-table-header {
+    padding: .65rem .8rem;
+
+    border-bottom: 1px solid rgba(255,255,255,.13);
+
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-align: center;
+
+    opacity: .5;
+}
+
+.ranking-table-header > span:nth-child(2) {
+    text-align: left;
+}
+
+.ranking-stats-header {
+    display: contents;
+}
+
+
+/* ROWS */
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+}
+
+.ranking-row {
+    min-height: 49px;
+    padding: .45rem .8rem;
+
+    border-radius: .6rem;
+
+    background: rgba(255,255,255,.025);
+    border: 1px solid transparent;
+
+    transition: background .15s ease;
+}
+
+.ranking-row:hover {
+    background: rgba(255,255,255,.065);
+}
+
+.ranking-row.is-top-1 {
+    background: rgba(255,193,7,.055);
+    border-color: rgba(255,193,7,.14);
+}
+
+.ranking-row.is-top-2 {
+    background: rgba(255,255,255,.035);
+}
+
+.ranking-row.is-top-3 {
+    background: rgba(205,127,50,.035);
+}
+
+.ranking-rank {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.055);
+
+    font-size: .69rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.is-top-1 .ranking-rank {
+    background: rgba(255,193,7,.17);
+    color: #ffc107;
+}
+
+.is-top-2 .ranking-rank {
+    background: rgba(255,255,255,.12);
+}
+
+.is-top-3 .ranking-rank {
+    background: rgba(205,127,50,.15);
+}
+
+
+.ranking-team {
+    min-width: 0;
+
+    font-size: .79rem;
+    font-weight: 700;
+}
+
+.ranking-team a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ranking-team a:hover {
+    text-decoration: underline;
+}
+
+.ranking-team-name {
+    display: block;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+.ranking-points {
+    text-align: center;
+
+    font-size: .9rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+
+.ranking-stats {
+    display: contents;
+}
+
+.ranking-stat {
+    text-align: center;
+
+    font-size: .72rem;
+    font-variant-numeric: tabular-nums;
+    opacity: .72;
+}
+
+.ranking-stat small {
+    display: none;
+}
+
+.ranking-stat strong {
+    font-weight: 600;
+}
+
+
+/* LOADING / EMPTY / ERROR */
+
+.ranking-loading,
+.ranking-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+
+    padding: 2rem;
+
+    font-size: .8rem;
+    opacity: .6;
+}
+
+.ranking-empty i {
+    font-size: 1.5rem;
+}
+
+.ranking-empty strong {
+    opacity: 1;
+}
+
+.ranking-error {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+
+    margin-bottom: .8rem;
+    padding: .8rem;
+
+    border-radius: .6rem;
+
+    background: rgba(220,53,69,.08);
+    border: 1px solid rgba(220,53,69,.2);
+
+    color: #f08080;
+    font-size: .78rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .ranking-table-header {
+        display: none;
+    }
+
+    .ranking-row {
+        grid-template-columns:
+            2rem
+            minmax(0, 1fr)
+            auto;
+
+        row-gap: .5rem;
+        padding: .7rem;
+    }
+
+    .ranking-stats {
+        grid-column: 2 / -1;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .5rem .3rem;
+
+        padding-top: .5rem;
+        border-top: 1px solid rgba(255,255,255,.055);
+    }
+
+    .ranking-stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .1rem;
+    }
+
+    .ranking-stat small {
+        display: block;
+
+        font-size: .54rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        opacity: .5;
+    }
+
+    .ranking-stat strong {
+        font-size: .7rem;
+    }
+
+    .ranking-stat:first-child strong {
+        font-weight: 800;
+    }
+
+    .ranking-points {
+        align-self: center;
+        font-size: 1rem;
+    }
+
+    .ranking-points::before {
+        content: "PT ";
+        font-size: .55rem;
+        opacity: .45;
+    }
+
+    .ranking-team {
+        font-size: .82rem;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .championship-ranking-card {
+        padding: .8rem;
+        border-radius: .8rem;
+    }
+
+    .championship-ranking-header {
+        flex-direction: column;
+        gap: .8rem;
+    }
+
+    .championship-ranking-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .ranking-controls {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        width: 100%;
+        gap: .45rem;
+    }
+
+    .ranking-competition-select {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .ranking-series-switch {
+        justify-content: space-around;
+    }
+
+    .ranking-series-btn {
+        flex: 1;
+        padding: 0 .5rem;
+        font-size: .67rem;
+    }
+
+    .ranking-refresh-btn {
+        justify-content: center;
+    }
+
+    .ranking-refresh-btn span {
+        display: none;
+    }
+
+    .ranking-toolbar {
+        font-size: .62rem;
+    }
+
+    .ranking-row {
+        padding: .65rem;
+        column-gap: .45rem;
+    }
+
+    .ranking-rank {
+        width: 25px;
+        height: 25px;
+        font-size: .65rem;
+    }
+
+    .ranking-team {
+        font-size: .76rem;
+    }
+
+    .ranking-points {
+        font-size: .9rem;
+    }
+
+    .ranking-stats {
+        gap: .45rem .2rem;
+    }
+
+    .ranking-stat small {
+        font-size: .5rem;
+    }
+
+    .ranking-stat strong {
+        font-size: .65rem;
+    }
+}
+
+#rankingLoading[hidden],
+#rankingError[hidden],
+#rankingEmpty[hidden] {
+    display: none !important;
+}
