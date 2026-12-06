@@ -229,7 +229,7 @@ function renderSeriesSwitch() {
    RANKING API
    ========================================================= */
 
-async function loadRanking() {
+function loadRanking() {
 
     const button =
         document.getElementById("view_live_btn");
@@ -246,19 +246,31 @@ async function loadRanking() {
 
     try {
 
-        const response = await $.ajax({
-            url: "/l4m/retrieveRankingInfo/",
-            type: "POST",
+        // const response = await $.ajax({
+        //     url: "/l4m/retrieveRankingInfo/",
+        //     type: "POST",
 
-            data: {
-                c_id: selectedCompetitionId(),
-                s_id: selectedSeriesId(),
-                day: $("#day").val(),
-                csrfmiddlewaretoken: token
-            }
-        });
+        //     data: {
+        //         c_id: selectedCompetitionId(),
+        //         s_id: selectedSeriesId(),
+        //         day: $("#day").val(),
+        //         csrfmiddlewaretoken: token
+        //     }
+        // });
 
-        const data = parseResponse(response);
+        // const data = parseResponse(response);
+
+        const data = DashboardData.main_league_rankings.find(
+            item => String(item.series_id) === String(selectedSeriesId())
+        );
+
+        if (!data) {
+            throw new Error("Nessuna classifica disponibile.");
+        }
+
+        if (!Array.isArray(data.lines)) {
+            throw new Error("Formato classifica non valido.");
+        }
 
         RankingState.rows =
             Array.isArray(data.lines) ? data.lines : [];
@@ -625,49 +637,55 @@ function bindRankingEvents() {
 
     // document.getElementById("select_comp").addEventListener("change", async function () {
 
-        try {
+        // try {
 
-            fillSeries(
-                selectedCompetitionId()
-            );
+        //     fillSeries(
+        //         selectedCompetitionId()
+        //     );
 
-            // await loadRanking();
+        //     // await loadRanking();
 
-        } catch (error) {
+        // } catch (error) {
 
-            showRankingError(
-                "Impossibile caricare le serie della competizione."
-            );
-        }
+        //     showRankingError(
+        //         "Impossibile caricare le serie della competizione."
+        //     );
+        // }
     // });
 
 
     // Cambio serie.
-    document.getElementById("rankingSeriesSwitch").addEventListener(
-        "click",
-        ".ranking-series-btn",
-        async function () {
+    const container =
+        document.getElementById("rankingSeriesSwitch");
 
-            const seriesId = this.dataset.seriesId;
+    container.addEventListener("click", async (event) => {
 
-            const select =
-                document.getElementById("select_series");
+    const button = event.target.closest(".ranking-series-btn");
 
-            const option = Array.from(select.options).find(
-                item => item.dataset.id === seriesId
-            );
+    // Ignora click fuori dai pulsanti
+    if (!button || !container.contains(button)) {
+        return;
+    }
 
-            if (!option) {
-                return;
-            }
+    const seriesId = button.dataset.seriesId;
 
-            option.selected = true;
+    const select =
+        document.getElementById("select_series");
 
-            renderSeriesSwitch();
-
-            await loadRanking();
-        }
+    const option = Array.from(select.options).find(
+        item => item.dataset.id === seriesId
     );
+
+    if (!option) {
+        return;
+    }
+
+    option.selected = true;
+
+    renderSeriesSwitch();
+
+    loadRanking();
+    });
 
 
     // Aggiornamento manuale.
@@ -702,7 +720,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("my_main_league_series").value
         );
 
-        await loadRanking();
+        loadRanking();
 
     } catch (error) {
 
