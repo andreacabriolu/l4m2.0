@@ -67,10 +67,13 @@
         <hr class="featurette-divider" />
 
         <section id="rankings" class="content-section bg-dark rankings">
-            <input type="hidden" id="day" value="{{day}}">
-            <input type="hidden" id="main_league" value="{{main_league.id}}">
-            <input type="hidden" id="my_main_league_series" value="{{my_main_league_series.id}}">
-            <span class="rankings-title">CLASSIFICHE</span>
+
+            {{dashboard_data|json_script:"dashboard_data"}}
+
+            <!-- <input type="hidden" id="day" value="{{day}}"> -->
+            <!-- <input type="hidden" id="main_league" value="{{main_league.id}}"> -->
+            <!-- <input type="hidden" id="my_main_league_series" value="{{my_main_league_series.id}}"> -->
+            <span class="rankings-title"></span>
             
             <div class="championship-ranking-card">
 
@@ -80,7 +83,7 @@
                     <span class="ranking-eyebrow">CAMPIONATO</span>
                     <h2>Classifica generale</h2>
                     <span class="ranking-description">
-                        Giornata {{ day }}
+                        Giornata {{ dashboard_data.day }}
                     </span>
                 </div>
 

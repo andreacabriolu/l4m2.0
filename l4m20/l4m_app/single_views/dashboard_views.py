@@ -33,17 +33,22 @@ class DashboardView(LoginRequiredMixin, View):
         if main_league_competition is None:
             return None
 
-        params = {
+        dashboard_data = {
             'day': current_day,
             'current_season': current_season.Name,
             'my_team' : my_team,
             'logo_path': logo_path,
-            'my_series': my_series,
-            'main_league_data': DU.get_all_main_league_data(day=current_day, _competition=main_league_competition),
-            'other_leagues_data': DU.get_other_leagues_data(my_series=my_series),
+            'my_series': list(my_series.values('Name','id','Competition__Name','Competition__id')),
+            'main_league_series': list(U.get_all_series(competitionid=main_league_competition.id).values('Name','id','Competition__Name','Competition__id')),
+            'my_main_league_series': list(U.get_my_series(teamid=my_team['id'], competitionid=main_league_competition.id).values('Name','id','Competition__Name','Competition__id')),
+            'main_league_rankings':  list(DU.get_all_main_league_data(day=current_day, _competition=main_league_competition)),
+            'other_leagues_rankings':  list(DU.get_other_leagues_data(my_series=my_series)),
             # 'secondary_competitions_data': DU.get_secondary_competitions_data(day=current_day), TODO
-            'reminders': DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day),
+            'reminders':  list(DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)),
+        }
 
+        params = {
+            'dashboard_data': dashboard_data,
         }
         
         return render(request, self.template_name, params)

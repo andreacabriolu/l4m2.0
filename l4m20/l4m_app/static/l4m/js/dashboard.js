@@ -28,6 +28,14 @@ function showInfoAlert(response) {
    STATE
    ========================================================= */
 
+const DashboardData = {
+    main_league_series: [],
+    selectedSeriesId: null,
+    main_league_rankings: [],
+    other_leagues_rankings: [],
+    reminders: []
+};
+
 const RankingState = {
     rows: [],
     loading: false
@@ -116,25 +124,29 @@ function formatRankingValue(value, decimals = 0) {
    SERIES SELECTOR
    ========================================================= */
 
-async function fillSeries(competitionId, preferredSeriesId = null) {
+function fillSeries(competitionId, preferredSeriesId = null) {
 
     const seriesSelect =
         document.getElementById("select_series");
 
-    const token = getCsrfToken();
+    // const token = getCsrfToken();
 
     try {
 
-        const response = await $.ajax({
-            url: "/l4m/getSeriesByCompetition/",
-            type: "POST",
-            data: {
-                c_id: competitionId,
-                csrfmiddlewaretoken: token
-            }
-        });
+        // const response = await $.ajax({
+        //     url: "/l4m/getSeriesByCompetition/",
+        //     type: "POST",
+        //     data: {
+        //         c_id: competitionId,
+        //         csrfmiddlewaretoken: token
+        //     }
+        // });
 
-        const series = parseResponse(response);
+        // const series = parseResponse(response);
+
+        const series = DashboardData.main_league_series.filter(
+            item => String(item.competition_id) === String(competitionId)
+        );
 
         seriesSelect.replaceChildren();
 
@@ -611,15 +623,15 @@ function hideRankingError() {
 
 function bindRankingEvents() {
 
-    document.getElementById("select_comp").addEventListener("change", async function () {
+    // document.getElementById("select_comp").addEventListener("change", async function () {
 
         try {
 
-            await fillSeries(
+            fillSeries(
                 selectedCompetitionId()
             );
 
-            await loadRanking();
+            // await loadRanking();
 
         } catch (error) {
 
@@ -627,7 +639,7 @@ function bindRankingEvents() {
                 "Impossibile caricare le serie della competizione."
             );
         }
-    });
+    // });
 
 
     // Cambio serie.
@@ -667,13 +679,25 @@ function bindRankingEvents() {
    INIT
    ========================================================= */
 
+function loadInitialData() {
+    const dashboardData = JSON.parse(document.getElementById("dashboard_data").textContent);
+
+    DashboardData.main_league_series = dashboardData.main_league_series || [];
+    DashboardData.selectedSeriesId = selectedSeriesId();
+    DashboardData.main_league_rankings = dashboardData.main_league_rankings || [];
+    DashboardData.other_leagues_rankings = dashboardData.other_leagues_rankings || [];
+    DashboardData.reminders = dashboardData.reminders || [];
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+
+    loadInitialData();
 
     bindRankingEvents();
 
     try {
 
-        await fillSeries(
+        fillSeries(
             selectedCompetitionId(),
             document.getElementById("my_main_league_series").value
         );
