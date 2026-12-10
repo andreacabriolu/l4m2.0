@@ -30,6 +30,7 @@ function showInfoAlert(response) {
 
 const DashboardData = {
     main_league_series: [],
+    my_main_league_series: null,
     selectedSeriesId: null,
     main_league_rankings: [],
     other_leagues_rankings: [],
@@ -71,24 +72,29 @@ function parseResponse(response) {
 }
 
 
-function selectedCompetitionId() {
+// function selectedCompetitionId() {
 
-    const select = document.getElementById("select_comp");
-    const option = select?.selectedOptions[0];
+//     const select = document.getElementById("select_comp");
+//     const option = select?.selectedOptions[0];
 
-    return option?.dataset.id || option?.value ||
-        document.getElementById("main_league")?.value;
-}
+//     return option?.dataset.id || option?.value ||
+//         document.getElementById("main_league")?.value;
+// }
 
 
-function selectedSeriesId() {
+// function selectedSeriesId() {
 
-    const select = document.getElementById("select_series");
-    const option = select?.selectedOptions[0];
+//     const switchContainer = document.getElementById("rankingSeriesSwitch");
 
-    return option?.dataset.id || option?.value ||
-        document.getElementById("my_main_league_series")?.value;
-}
+//     if (switchContainer) {
+//         const activeButton = switchContainer.querySelector(".ranking-series-btn.active");
+//         if (activeButton) {
+//             return activeButton.dataset.seriesId;
+//         }
+//     }
+
+//     return null;
+// }
 
 
 function toNumber(value) {
@@ -126,43 +132,11 @@ function formatRankingValue(value, decimals = 0) {
 
 function fillSeries(competitionId, preferredSeriesId = null) {
 
-    const seriesSelect =
-        document.getElementById("select_series");
-
-    // const token = getCsrfToken();
-
     try {
 
-        // const response = await $.ajax({
-        //     url: "/l4m/getSeriesByCompetition/",
-        //     type: "POST",
-        //     data: {
-        //         c_id: competitionId,
-        //         csrfmiddlewaretoken: token
-        //     }
-        // });
-
-        // const series = parseResponse(response);
-
         const series = DashboardData.main_league_series.filter(
-            item => String(item.competition_id) === String(competitionId)
+            item => String(item.Competition__id) === String(DashboardData.main_league_series[0].Competition__id)
         );
-
-        seriesSelect.replaceChildren();
-
-        series.forEach(item => {
-
-            const id = Array.isArray(item) ? item[0] : item.id;
-            const name = Array.isArray(item) ? item[1] : item.name;
-
-            const option = document.createElement("option");
-
-            option.value = String(id);
-            option.dataset.id = String(id);
-            option.textContent = name;
-
-            seriesSelect.appendChild(option);
-        });
 
         if (!series.length) {
             renderSeriesSwitch();
@@ -170,14 +144,13 @@ function fillSeries(competitionId, preferredSeriesId = null) {
         }
 
         // Mantiene la serie iniziale dell'utente, se disponibile.
-        const preferred = seriesSelect.querySelector(
-            `option[data-id="${preferredSeriesId}"]`
-        );
+        const preferred = series.find(item => {
+            const id = Array.isArray(item) ? item[0] : item.id;
+            return String(id) === String(preferredSeriesId);
+        });
 
         if (preferred) {
             preferred.selected = true;
-        } else {
-            seriesSelect.selectedIndex = 0;
         }
 
         renderSeriesSwitch();
@@ -191,33 +164,39 @@ function fillSeries(competitionId, preferredSeriesId = null) {
 }
 
 
-function renderSeriesSwitch() {
+
+function renderSeriesSwitch(series = null) {
 
     const container =
         document.getElementById("rankingSeriesSwitch");
 
-    const select =
-        document.getElementById("select_series");
+    if (series === null) {
+        series = DashboardData.main_league_series.filter(
+            item => String(item.Competition__id) === String(DashboardData.main_league_series[0].Competition__id)
+        );
+    }
 
     container.replaceChildren();
 
-    Array.from(select.options).forEach(option => {
+    Array.from(series).forEach(s => {
 
         const button = document.createElement("button");
 
         button.type = "button";
         button.className = "ranking-series-btn";
-        button.dataset.seriesId = option.dataset.id;
-        button.textContent = option.textContent;
+        button.dataset.seriesId = s.id;
+        button.textContent = s.Name;
+
+        s.selected = String(s.id) === String(DashboardData.selectedSeriesId);
 
         button.classList.toggle(
             "active",
-            option.selected
+            s.selected
         );
 
         button.setAttribute(
             "aria-pressed",
-            option.selected ? "true" : "false"
+            s.selected ? "true" : "false"
         );
 
         container.appendChild(button);
@@ -231,37 +210,17 @@ function renderSeriesSwitch() {
 
 function loadRanking() {
 
-    const button =
-        document.getElementById("view_live_btn");
 
     const container =
         document.getElementById("rankingList");
 
-    const token = getCsrfToken();
-
     setRankingLoading(true);
     hideRankingError();
 
-    button.disabled = true;
-
     try {
 
-        // const response = await $.ajax({
-        //     url: "/l4m/retrieveRankingInfo/",
-        //     type: "POST",
-
-        //     data: {
-        //         c_id: selectedCompetitionId(),
-        //         s_id: selectedSeriesId(),
-        //         day: $("#day").val(),
-        //         csrfmiddlewaretoken: token
-        //     }
-        // });
-
-        // const data = parseResponse(response);
-
         const data = DashboardData.main_league_rankings.find(
-            item => String(item.series_id) === String(selectedSeriesId())
+            item => String(item.series_id) === String(DashboardData.selectedSeriesId)
         );
 
         if (!data) {
@@ -290,7 +249,6 @@ function loadRanking() {
     } finally {
 
         setRankingLoading(false);
-        button.disabled = false;
     }
 }
 
@@ -465,15 +423,15 @@ function renderRanking(rawRows) {
     if (!rows.length) {
 
         empty.hidden = false;
-        count.textContent = "0 squadre";
+        // count.textContent = "0 squadre";
 
         return;
     }
 
     empty.hidden = true;
 
-    count.textContent =
-        `${rows.length} squadre · Classifica aggiornata`;
+    // count.textContent =
+    //     `${rows.length} squadre · Classifica aggiornata`;
 
 
     const fragment = document.createDocumentFragment();
@@ -635,61 +593,28 @@ function hideRankingError() {
 
 function bindRankingEvents() {
 
-    // document.getElementById("select_comp").addEventListener("change", async function () {
-
-        // try {
-
-        //     fillSeries(
-        //         selectedCompetitionId()
-        //     );
-
-        //     // await loadRanking();
-
-        // } catch (error) {
-
-        //     showRankingError(
-        //         "Impossibile caricare le serie della competizione."
-        //     );
-        // }
-    // });
-
-
-    // Cambio serie.
     const container =
         document.getElementById("rankingSeriesSwitch");
 
+    // Gestione click sui pulsanti di selezione serie.
     container.addEventListener("click", async (event) => {
 
-    const button = event.target.closest(".ranking-series-btn");
+        const button = event.target.closest(".ranking-series-btn");
 
-    // Ignora click fuori dai pulsanti
-    if (!button || !container.contains(button)) {
-        return;
-    }
+        if (!button || !container.contains(button)) {
+            return;
+        }
 
-    const seriesId = button.dataset.seriesId;
+        DashboardData.selectedSeriesId = button.dataset.seriesId;
 
-    const select =
-        document.getElementById("select_series");
+        renderSeriesSwitch();
 
-    const option = Array.from(select.options).find(
-        item => item.dataset.id === seriesId
-    );
-
-    if (!option) {
-        return;
-    }
-
-    option.selected = true;
-
-    renderSeriesSwitch();
-
-    loadRanking();
+        loadRanking();
     });
 
 
     // Aggiornamento manuale.
-    document.getElementById("view_live_btn").addEventListener("click", loadRanking);
+    // document.getElementById("view_live_btn").addEventListener("click", loadRanking);
 }
 
 
@@ -701,7 +626,7 @@ function loadInitialData() {
     const dashboardData = JSON.parse(document.getElementById("dashboard_data").textContent);
 
     DashboardData.main_league_series = dashboardData.main_league_series || [];
-    DashboardData.selectedSeriesId = selectedSeriesId();
+    DashboardData.my_main_league_series = dashboardData.my_main_league_series[0] || null;
     DashboardData.main_league_rankings = dashboardData.main_league_rankings || [];
     DashboardData.other_leagues_rankings = dashboardData.other_leagues_rankings || [];
     DashboardData.reminders = dashboardData.reminders || [];
@@ -715,12 +640,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        fillSeries(
-            selectedCompetitionId(),
-            document.getElementById("my_main_league_series").value
-        );
+        let main_league_comp_id = DashboardData.main_league_series.length > 0 ?
+            DashboardData.main_league_series[0].Competition__id : null;
 
-        loadRanking();
+        if (main_league_comp_id !== null) {
+
+            const my_series_id = DashboardData.my_main_league_series ? DashboardData.my_main_league_series.id : null;
+
+            fillSeries(
+                main_league_comp_id,
+                my_series_id
+            );
+
+            DashboardData.selectedSeriesId = my_series_id || DashboardData.main_league_series[0].id;
+
+            loadRanking();
+        }
 
     } catch (error) {
 
