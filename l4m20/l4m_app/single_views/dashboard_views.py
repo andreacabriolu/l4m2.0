@@ -22,6 +22,7 @@ class DashboardView(LoginRequiredMixin, View):
         my_competitions = U.get_my_competitions(my_series=my_series)
         my_lineup_series = U.get_all_my_lineup_series_from_calendar(teamid=my_team['id'], day=current_day)
         current_season = U.get_current_season()
+        day_already_started,_ = U.check_day_already_started(day=current_day)
 
         logo_path = my_team['LogoPath']
 
@@ -32,6 +33,14 @@ class DashboardView(LoginRequiredMixin, View):
 
         if main_league_competition is None:
             return None
+
+        reminders = DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)
+
+        show_reminders = (reminders is not None 
+                          and len(reminders) > 0
+                          and any(reminders.values())
+                          and not day_already_started
+        )
 
         dashboard_data = {
             'day': current_day,
@@ -44,7 +53,8 @@ class DashboardView(LoginRequiredMixin, View):
             'main_league_rankings':  list(DU.get_all_main_league_data(day=current_day, _competition=main_league_competition)),
             'other_leagues_rankings':  list(DU.get_other_leagues_data(my_series=my_series)),
             # 'secondary_competitions_data': DU.get_secondary_competitions_data(day=current_day), TODO
-            'reminders':  list(DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)),
+            'reminders':  reminders,
+            'show_reminders': show_reminders,
         }
 
         params = {
