@@ -34,12 +34,17 @@ def get_all_main_league_data(day=1, _competition=None):
 
     return all_main_league_rankings
 
-def get_other_leagues_data(my_series=None):
+def get_other_leagues_data(my_series=None, main_league_series=None):
     
     if my_series is None:
         return None
 
+    if main_league_series is None:
+        return None
+
     other_leagues_data = []
+
+    my_series = [s for s in my_series if s.id not in [mls.id for mls in main_league_series]]
 
     for s in my_series:
         c = U.get_competition_by_series(s.id)
@@ -50,7 +55,11 @@ def get_other_leagues_data(my_series=None):
             continue
 
         data = get_league_data(competition_id=c.id, series_id=s.id)
-        other_leagues_data.append({ 'competition_id' : c.id, 'series_id' : s.id, 'lines' : data })
+        other_leagues_data.append({'competition_name' : c.Name, 
+                                   'competition_id' : c.id, 
+                                   'series_id' : s.id, 
+                                   'series_name' : s.Name, 
+                                   'lines' : data })
 
     return other_leagues_data
 

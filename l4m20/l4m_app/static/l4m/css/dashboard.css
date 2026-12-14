@@ -19,12 +19,6 @@
     }
 }
 
-/* @media (max-width:800px) {
-    .custom-layout{
-        width: fit-content;
-    }
-  } */
-
 
 .main-div {
     padding: 3rem !important;
@@ -1120,3 +1114,483 @@
         min-height: 48px;
     }
 }
+
+
+/* =========================================================
+   RANKINGS - MAIN THEME
+   ========================================================= */
+
+.rankings,
+.other-rankings {
+    --ranking-bg: #101923;
+    --ranking-card: #192633;
+    --ranking-card-hover: #202f3e;
+    --ranking-border: rgba(255, 255, 255, 0.075);
+
+    --ranking-text: #f1f5f9;
+    --ranking-muted: #8fa0b2;
+
+    --ranking-accent: #eabf64;
+    --ranking-accent-soft: rgba(234, 191, 100, 0.12);
+
+    --ranking-green: #75c99a;
+
+    padding: 2rem;
+    color: var(--ranking-text);
+    background: var(--ranking-bg);
+    border-radius: 18px;
+}
+
+/* Eyebrow */
+
+.ranking-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    color: var(--ranking-accent);
+
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.ranking-eyebrow::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 18px;
+    height: 2px;
+
+    background: var(--ranking-accent);
+    border-radius: 2px;
+}
+
+/* Main title */
+
+.championship-ranking-header h2,
+.other-rankings-header h2 {
+    margin: 0.35rem 0 0;
+
+    color: var(--ranking-text);
+
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.ranking-description {
+    display: inline-block;
+    margin-top: 0.45rem;
+
+    color: var(--ranking-muted);
+    font-size: 0.82rem;
+}
+
+/* Other competitions heading */
+
+.other-rankings-header {
+    margin-bottom: 1.5rem;
+}
+
+.other-rankings-header h2 {
+    font-size: 1.5rem;
+}
+
+.other-rankings-header p {
+    margin: 0.5rem 0 0;
+    color: var(--ranking-muted);
+    font-size: 0.88rem;
+}
+
+
+/* =========================================================
+   RANKING CARDS
+   ========================================================= */
+
+.championship-ranking-card {
+    position: relative;
+
+    padding: 1.5rem;
+
+    background: linear-gradient(
+        145deg,
+        #1c2a38 0%,
+        #172430 100%
+    );
+
+    border: 1px solid var(--ranking-border);
+    border-radius: 15px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.championship-ranking-card + .championship-ranking-card {
+    margin-top: 1.25rem;
+}
+
+.other-rankings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.other-league-ranking {
+    padding: 1.35rem;
+    background: linear-gradient(
+        145deg,
+        #1a2835 0%,
+        #15222e 100%
+    );
+}
+
+/* Toolbar */
+
+.ranking-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 1.4rem 0 0.8rem;
+    padding-bottom: 0.7rem;
+
+    color: var(--ranking-muted);
+    border-bottom: 1px solid var(--ranking-border);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+
+/* =========================================================
+   RANKING TABLE
+   ========================================================= */
+
+.ranking-table-header {
+    display: grid;
+    grid-template-columns:
+        38px
+        minmax(130px, 1fr)
+        55px
+        minmax(300px, 1.2fr);
+
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 0.7rem 0.9rem;
+
+    color: #788b9e;
+
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ranking-stats-header {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.35rem;
+
+    text-align: center;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ranking-row {
+    display: grid;
+    grid-template-columns:
+        38px
+        minmax(130px, 1fr)
+        55px
+        minmax(300px, 1.2fr);
+
+    align-items: center;
+    gap: 0.6rem;
+
+    min-height: 55px;
+    padding: 0.55rem 0.9rem;
+
+    color: #e4ebf2;
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.ranking-row:hover {
+    background: var(--ranking-card-hover);
+    border-color: var(--ranking-border);
+}
+
+/* Position */
+
+.ranking-rank {
+    color: #91a1b1;
+    font-size: 0.85rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Team */
+
+.ranking-team {
+    min-width: 0;
+}
+
+.ranking-team a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ranking-team-name {
+    display: block;
+    overflow: hidden;
+
+    color: #e9eff5;
+
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-team a:hover .ranking-team-name {
+    color: var(--ranking-accent);
+}
+
+/* Points */
+
+.ranking-points {
+    color: var(--ranking-accent);
+
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Statistics */
+
+.ranking-stats {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.ranking-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+
+    min-width: 0;
+}
+
+.ranking-stat small {
+    color: #74879a;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.ranking-stat strong {
+    color: #cbd5df;
+
+    font-size: 0.75rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   TOP POSITIONS
+   ========================================================= */
+
+.ranking-row.is-top-1 {
+    background: linear-gradient(
+        90deg,
+        rgba(234, 191, 100, 0.12),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    border-color: rgba(234, 191, 100, 0.16);
+}
+
+.ranking-row.is-top-1 .ranking-rank {
+    color: #f5cd79;
+    font-size: 1rem;
+}
+
+.ranking-row.is-top-1 .ranking-rank::before {
+    content: "♛ ";
+    font-size: 0.75rem;
+}
+
+.ranking-row.is-top-2 .ranking-rank {
+    color: #c1ccd6;
+}
+
+.ranking-row.is-top-3 .ranking-rank {
+    color: #cd956c;
+}
+
+
+/* =========================================================
+   STATES
+   ========================================================= */
+
+.ranking-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+
+    padding: 2.5rem 1rem;
+
+    color: var(--ranking-muted);
+    text-align: center;
+}
+
+.ranking-empty i {
+    color: #667b90;
+    font-size: 1.8rem;
+}
+
+.ranking-empty strong {
+    color: #dce5ed;
+    font-size: 0.9rem;
+}
+
+.ranking-empty span {
+    font-size: 0.78rem;
+}
+
+.ranking-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+
+    padding: 1.5rem;
+
+    color: var(--ranking-muted);
+    font-size: 0.82rem;
+}
+
+.ranking-error {
+    padding: 1rem;
+
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.08);
+
+    border: 1px solid rgba(239, 68, 68, 0.18);
+    border-radius: 9px;
+
+    font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .rankings,
+    .other-rankings {
+        padding: 1.2rem;
+    }
+
+    .ranking-table-header,
+    .ranking-row {
+        grid-template-columns:
+            30px
+            minmax(100px, 1fr)
+            48px
+            minmax(240px, 1.2fr);
+
+        gap: 0.35rem;
+    }
+
+    .championship-ranking-card {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .rankings,
+    .other-rankings {
+        padding: 0.8rem;
+        border-radius: 12px;
+    }
+
+    .championship-ranking-card {
+        padding: 0.85rem;
+        border-radius: 11px;
+    }
+
+    .championship-ranking-header h2,
+    .other-rankings-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .ranking-table-header {
+        display: none;
+    }
+
+    .ranking-row {
+        grid-template-columns: 28px minmax(0, 1fr) 48px;
+        gap: 0.5rem;
+
+        padding: 0.7rem 0.6rem;
+    }
+
+    .ranking-team-name {
+        font-size: 0.79rem;
+    }
+
+    .ranking-points {
+        font-size: 0.9rem;
+    }
+
+    .ranking-stats {
+        grid-column: 2 / 4;
+
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+
+        gap: 0.2rem;
+        padding-top: 0.45rem;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.055);
+    }
+
+    .ranking-stat small {
+        font-size: 0.52rem;
+    }
+
+    .ranking-stat strong {
+        font-size: 0.65rem;
+    }
+
+    .ranking-row.is-top-1 .ranking-rank::before {
+        display: none;
+    }
+}
+

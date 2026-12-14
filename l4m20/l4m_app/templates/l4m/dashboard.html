@@ -66,13 +66,13 @@
 
         <hr class="featurette-divider" />
 
+        {{dashboard_data|json_script:"dashboard_data"}}
+
         {% if dashboard_data.show_reminders %}
             {% include "l4m/partials/formation_reminder.html" %}
         {% endif %}
 
         <section id="rankings" class="content-section bg-dark rankings">
-
-            {{dashboard_data|json_script:"dashboard_data"}}
 
             <span class="rankings-title"></span>
             
@@ -90,31 +90,12 @@
 
                 <div class="ranking-controls">
 
-                    <!-- <select
-                        class="form-select ranking-competition-select"
-                        id="select_comp">
-
-                        {% for comp in my_competitions %}
-                        <option
-                            value="{{ comp.id }}"
-                            data-id="{{ comp.id }}"
-                            {% if comp.id == main_league.id %}selected{% endif %}>
-                            {{ comp.Name }}
-                        </option>
-                        {% endfor %}
-
-                    </select> -->
-
-                    <!-- <select id="select_series"></select> -->
-
                     <div
                         id="rankingSeriesSwitch"
                         class="ranking-series-switch"
                         role="group"
                         aria-label="Seleziona serie">
                     </div>
-
-
 
                 </div>
 
@@ -176,6 +157,24 @@
             </div>
 
         </section>
+
+        {% if dashboard_data.other_leagues_rankings %}
+        <section id="other-rankings" class="content-section bg-dark other-rankings">
+
+            <div class="other-rankings-header">
+                <span class="ranking-eyebrow">LE TUE COMPETIZIONI</span>
+            </div>
+
+            <div class="other-rankings-grid">
+
+                {% for competition in dashboard_data.other_leagues_rankings %}
+                    {% include "l4m/partials/other_league_ranking.html" with ranking=competition %}
+                {% endfor %}
+
+            </div>
+
+        </section>
+        {% endif %}
 
 
     </div>

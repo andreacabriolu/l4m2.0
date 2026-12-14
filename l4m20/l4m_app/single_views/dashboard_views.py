@@ -34,6 +34,8 @@ class DashboardView(LoginRequiredMixin, View):
         if main_league_competition is None:
             return None
 
+        main_league_series = U.get_my_series(teamid=my_team['id'], competitionid=main_league_competition.id)
+
         reminders = DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)
 
         show_reminders = (reminders is not None 
@@ -48,10 +50,10 @@ class DashboardView(LoginRequiredMixin, View):
             'my_team' : my_team,
             'logo_path': logo_path,
             'my_series': list(my_series.values('Name','id','Competition__Name','Competition__id')),
-            'main_league_series': list(U.get_all_series(competitionid=main_league_competition.id).values('Name','id','Competition__Name','Competition__id')),
+            'main_league_series': list(main_league_series.values('Name','id','Competition__Name','Competition__id')),
             'my_main_league_series': list(U.get_my_series(teamid=my_team['id'], competitionid=main_league_competition.id).values('Name','id','Competition__Name','Competition__id')),
             'main_league_rankings':  list(DU.get_all_main_league_data(day=current_day, _competition=main_league_competition)),
-            'other_leagues_rankings':  list(DU.get_other_leagues_data(my_series=my_series)),
+            'other_leagues_rankings':  list(DU.get_other_leagues_data(my_series=my_series, main_league_series=main_league_series)),
             # 'secondary_competitions_data': DU.get_secondary_competitions_data(day=current_day), TODO
             'reminders':  reminders,
             'show_reminders': show_reminders,

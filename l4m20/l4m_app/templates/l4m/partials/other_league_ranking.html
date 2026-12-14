@@ -1,0 +1,63 @@
+
+<div class="championship-ranking-card other-league-ranking"
+     data-competition-id="{{ ranking.competition_id }}">
+
+    <div class="championship-ranking-header">
+
+        <div>
+            <span class="ranking-eyebrow">
+                {{ ranking.competition_name|upper }}
+            </span>
+
+            <h2>Classifica</h2>
+
+            <span class="ranking-description">
+                {{ ranking.series_name }}
+            </span>
+        </div>
+
+    </div>
+
+    <div class="ranking-table-header">
+
+        <span>#</span>
+        <span>Squadra</span>
+        <span>PT</span>
+
+        <div class="ranking-stats-header">
+            <span>FP</span>
+            <span>PG</span>
+            <span>V</span>
+            <span>N</span>
+            <span>P</span>
+            <span>GF</span>
+            <span>GS</span>
+            <span>DR</span>
+        </div>
+
+    </div>
+
+    <div class="ranking-list" id="rankingList-{{ ranking.competition_id }}">
+
+        {% for line in ranking.lines %}
+
+            <div class="ranking-row">
+
+                <!-- Da adattare alla struttura del rendering
+                     utilizzato da dashboard.js -->
+
+            </div>
+
+        {% empty %}
+
+            <div class="ranking-empty" id="rankingEmpty-{{ ranking.competition_id }}" hidden>
+                <i class="bi bi-bar-chart-line"></i>
+                <strong>Nessun risultato disponibile</strong>
+                <span>Non sono ancora presenti dati per questa classifica.</span>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>

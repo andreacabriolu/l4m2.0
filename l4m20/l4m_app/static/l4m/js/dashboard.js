@@ -71,32 +71,6 @@ function parseResponse(response) {
     }
 }
 
-
-// function selectedCompetitionId() {
-
-//     const select = document.getElementById("select_comp");
-//     const option = select?.selectedOptions[0];
-
-//     return option?.dataset.id || option?.value ||
-//         document.getElementById("main_league")?.value;
-// }
-
-
-// function selectedSeriesId() {
-
-//     const switchContainer = document.getElementById("rankingSeriesSwitch");
-
-//     if (switchContainer) {
-//         const activeButton = switchContainer.querySelector(".ranking-series-btn.active");
-//         if (activeButton) {
-//             return activeButton.dataset.seriesId;
-//         }
-//     }
-
-//     return null;
-// }
-
-
 function toNumber(value) {
 
     if (value === null || value === undefined || value === "") {
@@ -203,6 +177,28 @@ function renderSeriesSwitch(series = null) {
     });
 }
 
+function renderOtherLeagueRankings() {
+
+    let other_leagues = DashboardData.other_leagues_rankings || [];
+
+    other_leagues.forEach(other_league => {
+
+        const container = document.getElementById(
+            `rankingList-${other_league.competition_id}`
+        );
+
+        const empty = document.getElementById(
+            `rankingEmpty-${other_league.competition_id}`
+        );
+
+        renderRanking(
+            other_league.lines || [],
+            container,
+            empty
+        );
+    });
+}
+
 
 /* =========================================================
    RANKING API
@@ -234,7 +230,7 @@ function loadRanking() {
         RankingState.rows =
             Array.isArray(data.lines) ? data.lines : [];
 
-        renderRanking(RankingState.rows);
+        renderRanking(RankingState.rows, container);
 
     } catch (error) {
 
@@ -256,14 +252,6 @@ function loadRanking() {
 /* =========================================================
    NORMALIZE DATATABLE RESPONSE
    ========================================================= */
-
-/*
- * Manteniamo il formato attuale delle righe:
- *
- * [ Squadra, Punti, FantaPunti, PG, V, N, P, GF, GS, DR ]
- *
- * Supportiamo anche oggetti con proprietà equivalenti.
- */
 
 function getObjectField(row, aliases) {
 
@@ -329,15 +317,6 @@ function normalizeRankingRow(row) {
     };
 }
 
-
-/*
- * Il vecchio endpoint potrebbe restituire la prima colonna
- * come HTML, ad esempio un link alla squadra.
- *
- * Ricaviamo il testo e, se presente, conserviamo il link
- * soltanto quando punta allo stesso dominio.
- */
-
 function parseTeamCell(rawValue) {
 
     const value = String(rawValue ?? "");
@@ -388,16 +367,10 @@ function parseTeamCell(rawValue) {
    RENDER RANKING
    ========================================================= */
 
-function renderRanking(rawRows) {
 
-    const container =
-        document.getElementById("rankingList");
+function renderRanking(rawRows, container, empty = null) {
 
-    const empty =
-        document.getElementById("rankingEmpty");
-
-    const count =
-        document.getElementById("rankingCount");
+    if (!container) return;
 
     container.replaceChildren();
 
@@ -419,20 +392,14 @@ function renderRanking(rawRows) {
         );
     });
 
-
     if (!rows.length) {
 
-        empty.hidden = false;
-        // count.textContent = "0 squadre";
+        if (empty) empty.hidden = false;
 
         return;
     }
 
-    empty.hidden = true;
-
-    // count.textContent =
-    //     `${rows.length} squadre · Classifica aggiornata`;
-
+    if (empty) empty.hidden = true;
 
     const fragment = document.createDocumentFragment();
 
@@ -450,25 +417,20 @@ function renderRanking(rawRows) {
             row.classList.add(`is-top-${rank}`);
         }
 
-
         // POSIZIONE
 
-        const rankElement =
-            document.createElement("div");
+        const rankElement = document.createElement("div");
 
         rankElement.className = "ranking-rank";
         rankElement.textContent = rank;
 
-
         // SQUADRA
 
-        const teamElement =
-            document.createElement("div");
+        const teamElement = document.createElement("div");
 
         teamElement.className = "ranking-team";
 
-        const teamName =
-            document.createElement("span");
+        const teamName = document.createElement("span");
 
         teamName.className = "ranking-team-name";
         teamName.textContent = parsedTeam.name || "Squadra";
@@ -487,22 +449,18 @@ function renderRanking(rawRows) {
             teamElement.appendChild(teamName);
         }
 
-
         // PUNTI
 
-        const pointsElement =
-            document.createElement("div");
+        const pointsElement = document.createElement("div");
 
         pointsElement.className = "ranking-points";
 
         pointsElement.textContent =
             formatRankingValue(team.points);
 
-
         // STATISTICHE
 
-        const statsElement =
-            document.createElement("div");
+        const statsElement = document.createElement("div");
 
         statsElement.className = "ranking-stats";
 
@@ -528,6 +486,7 @@ function renderRanking(rawRows) {
             small.textContent = label;
 
             const strong = document.createElement("strong");
+
             strong.textContent =
                 formatRankingValue(value, decimals);
 
@@ -535,7 +494,6 @@ function renderRanking(rawRows) {
 
             statsElement.appendChild(stat);
         });
-
 
         row.append(
             rankElement,
@@ -611,10 +569,7 @@ function bindRankingEvents() {
 
         loadRanking();
     });
-
-
-    // Aggiornamento manuale.
-    // document.getElementById("view_live_btn").addEventListener("click", loadRanking);
+    
 }
 
 
@@ -656,6 +611,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             loadRanking();
         }
+
+        renderOtherLeagueRankings();
+
 
     } catch (error) {
 
