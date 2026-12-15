@@ -101,7 +101,23 @@ def get_reminders(teamid, active_series, day=1):
     reminders = {}
 
     for s in active_series:
-        l = lineup.Lineup.objects.filter(Team_id=teamid, Series_id=s.id, Day=day).first()
-        reminders[U.get_competition_by_series(s.id).Name] = l is None
+        # l = lineup.Lineup.objects.filter(Team_id=teamid, Series_id=s.id, Day=day).first()
+        last_l=U.get_last_lineup(teamid=teamid, day=day, comp_id=s.Competition_id)
+        if len(last_l) > 0:
+            l = last_l[0]
+        else:
+            l = None
+        
+        is_et_penalties = U.get_overtime_penalties(competitionid=s.Competition_id, day=day)
+        et_missing = False
+        penalties_missing = False
+        if is_et_penalties and l is not None:
+            j = json.loads(U.cleanJSON(l.Line))
+            et_missing = not j.get('ot')
+            penalties_missing = not j.get('penalties')
+
+        reminders[U.get_competition_by_series(s.id).Name] = {'lup_missing': l is None, 
+                                                             'et_missing': et_missing, 
+                                                             'penalties_missing': penalties_missing}
 
     return reminders

@@ -1594,3 +1594,72 @@
     }
 }
 
+.formation-reminder-tags {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.reminder-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.reminder-tag--lineup,
+.reminder-tag--overtime,
+.reminder-tag--penalties {
+    color: #f3c76e;
+    background: rgba(234, 191, 100, 0.12);
+    border: 1px solid rgba(234, 191, 100, 0.22);
+}
+
+.reminder-tag--lineup::before,
+.reminder-tag--overtime::before,
+.reminder-tag--penalties::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 7px currentColor;
+}
+
+.formation-reminder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.formation-reminder-item:last-child {
+    border-bottom: none;
+}
+
+.formation-reminder-competition {
+    color: #f1f5f9;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+@media (max-width: 576px) {
+    .formation-reminder-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.55rem;
+    }
+
+    .formation-reminder-tags {
+        justify-content: flex-start;
+    }
+}

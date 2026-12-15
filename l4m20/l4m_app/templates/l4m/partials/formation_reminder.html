@@ -23,24 +23,53 @@
             </div>
 
             <div class="formation-reminder-list">
+            {% for competition, status in dashboard_data.reminders.items %}
+            {% if status.lup_missing or status.et_missing or status.penalties_missing %}
 
-                {% for competition, pending in dashboard_data.reminders.items %}
-                    {% if pending %}
+            <div class="formation-reminder-item">
 
-                        <div class="formation-reminder-item">
+                <span class="formation-reminder-competition">
+                    {{ competition }}
+                </span>
 
-                            <i class="bi bi-exclamation-circle-fill"></i>
+                <div class="formation-reminder-tags">
 
-                            <span>{{ competition }}</span>
-
-                            <span class="formation-reminder-status">
-                                Da schierare
-                            </span>
-
-                        </div>
-
+                    {% if status.lineup_missing %}
+                    <span class="reminder-tag reminder-tag--lineup">
+                        Formazione
+                    </span>
+                    {% else %}
+                    {% if status.et_missing %}
+                    <span class="reminder-tag reminder-tag--overtime">
+                        Supplementari
+                    </span>
                     {% endif %}
-                {% endfor %}
+
+                    {% if status.penalties_missing %}
+                    <span class="reminder-tag reminder-tag--penalties">
+                        Rigori
+                    </span>
+                    {% endif %}
+                    {% endif %}
+
+                </div>
+            </div>
+
+
+            <!-- <div class="formation-reminder-item">
+
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+
+                                        <span>{{ competition }}</span>
+
+                                        <span class="formation-reminder-status">
+                                            Da schierare
+                                        </span>
+
+                                    </div> -->
+
+            {% endif %}
+            {% endfor %}
 
             </div>
 
