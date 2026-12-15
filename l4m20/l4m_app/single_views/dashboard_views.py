@@ -22,7 +22,7 @@ class DashboardView(LoginRequiredMixin, View):
         my_competitions = U.get_my_competitions(my_series=my_series)
         my_lineup_series = U.get_all_my_lineup_series_from_calendar(teamid=my_team['id'], day=current_day)
         current_season = U.get_current_season()
-        day_already_started,_ = U.check_day_already_started(day=current_day)
+        day_already_started, day_time_limit = U.check_day_already_started(current_day)
 
         logo_path = my_team['LogoPath']
 
@@ -56,6 +56,7 @@ class DashboardView(LoginRequiredMixin, View):
             'other_leagues_rankings':  list(DU.get_other_leagues_data(my_series=my_series, main_league_series=main_league_series)),
             # 'secondary_competitions_data': DU.get_secondary_competitions_data(day=current_day), TODO
             'reminders':  reminders,
+            'date_limit': day_time_limit.strftime('%d-%m-%Y alle %H:%M'),
             'show_reminders': show_reminders,
         }
 

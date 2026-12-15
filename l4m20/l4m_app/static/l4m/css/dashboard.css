@@ -1663,3 +1663,34 @@
         justify-content: flex-start;
     }
 }
+
+.formation-reminder-title {
+    color: #f1f5f9;
+    font-size: 1.25rem;
+    font-weight: 750;
+    margin-bottom: 0.6rem;
+}
+
+.formation-reminder-deadline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    color: #aab8c7;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.formation-reminder-time {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    color: #f3c76e;
+    background: rgba(234, 191, 100, 0.13);
+    border: 1px solid rgba(234, 191, 100, 0.28);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.025em;
+    font-variant-numeric: tabular-nums;
+}
