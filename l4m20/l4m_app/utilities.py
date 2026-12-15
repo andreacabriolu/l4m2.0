@@ -13,6 +13,10 @@ import requests as req
 from .libs import *
 from .live_utilities import pick_worst_11
 
+def get_competition_by_series(series_id):
+    c_id = series.Series.objects.filter(id=series_id).values('Competition').first()['Competition']
+    return competition.Competition.objects.get(pk=c_id)
+
 def get_six_politico_items(day):
     suspended_cc = competition_calendar.CompetitionCalendar.objects.filter(
         Season__Active=True,
@@ -1063,6 +1067,17 @@ def get_my_series_from_calendar(teamid, competitionid, day):
             (Q(HomeTeam=teamid) | Q(AwayTeam=teamid)) &
             Q(CompetitionCalendar__Day=day ) &
             Q(CompetitionCalendar__Season__Active=True)
+        ).values_list('Series', flat=True).distinct())
+    )
+
+def get_all_my_lineup_series_from_calendar(teamid, day):
+    return series.Series.objects.filter(
+        Q(team=teamid) &
+        Q(id__in=matches_calendar.MatchesCalendar.objects.filter(
+            (Q(HomeTeam=teamid) | Q(AwayTeam=teamid)) &
+            Q(CompetitionCalendar__Competition__Lineup=True) &
+            Q(CompetitionCalendar__Day=day ) &
+            Q(CompetitionCalendar__Season__Active=True) 
         ).values_list('Series', flat=True).distinct())
     )
 

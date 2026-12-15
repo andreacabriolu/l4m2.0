@@ -1,42 +1,66 @@
-from datetime import datetime
-from zoneinfo import ZoneInfo
+
+import json
+
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
-from django.http import HttpResponse
-from django.contrib.auth.mixins import LoginRequiredMixin
-import json
-from django.db.models import Q
 
+from .. import dashboard_utilities as DU
 from .. import utilities as U
 from ..models import *
-from l4m20 import constants as C
+
 
 class DashboardView(LoginRequiredMixin, View):
     #TODO: implement control on user passes test (https://docs.djangoproject.com/en/4.2/topics/auth/default/#limiting-access-to-logged-in-users-that-pass-a-test)
     template_name = 'l4m/dashboard.html'
 
     def get(self,request):
-        main_league = competition.Competition.objects.filter(Name='Campionato')
-        all_campionato_series = U.get_all_series(competitionid=main_league[0].id)
-
+        current_day = U.get_current_day()
         my_team = U.get_user_team(request.user.id)
         my_series = U.get_all_my_series(teamid=my_team['id'])
-        all_competitions = U.get_all_live_competitions()
+        my_competitions = U.get_my_competitions(my_series=my_series)
+        my_lineup_series = U.get_all_my_lineup_series_from_calendar(teamid=my_team['id'], day=current_day)
         current_season = U.get_current_season()
+        day_already_started,_ = U.check_day_already_started(day=current_day)
 
         logo_path = my_team['LogoPath']
 
-        if len(my_series) <= 0 or len (all_competitions) <= 0:
+        if len(my_series) <= 0 or len (my_competitions) <= 0:
             return HttpResponse('error: no series for the team')
 
-        params = {
-            'my_competitions' : all_competitions,
-            'main_league' : main_league[0],
-            'my_main_league_series' : my_series[0],
-            'day': U.get_current_day(),
-            'all_campionato_series': all_campionato_series,
+        main_league_competition = my_competitions.filter(Name='Campionato').first() #tolerable magic string
+
+        if main_league_competition is None:
+            return None
+
+        main_league_series = U.get_my_series(teamid=my_team['id'], competitionid=main_league_competition.id)
+
+        reminders = DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)
+
+        show_reminders = (reminders is not None 
+                          and len(reminders) > 0
+                          and any(reminders.values())
+                          and not day_already_started
+        )
+
+        dashboard_data = {
+            'day': current_day,
+            'current_season': current_season.Name,
+            'my_team' : my_team,
             'logo_path': logo_path,
-            'season': current_season.Name,
+            'my_series': list(my_series.values('Name','id','Competition__Name','Competition__id')),
+            'main_league_series': list(main_league_series.values('Name','id','Competition__Name','Competition__id')),
+            'my_main_league_series': list(U.get_my_series(teamid=my_team['id'], competitionid=main_league_competition.id).values('Name','id','Competition__Name','Competition__id')),
+            'main_league_rankings':  list(DU.get_all_main_league_data(day=current_day, _competition=main_league_competition)),
+            'other_leagues_rankings':  list(DU.get_other_leagues_data(my_series=my_series, main_league_series=main_league_series)),
+            # 'secondary_competitions_data': DU.get_secondary_competitions_data(day=current_day), TODO
+            'reminders':  reminders,
+            'show_reminders': show_reminders,
+        }
+
+        params = {
+            'dashboard_data': dashboard_data,
         }
         
         return render(request, self.template_name, params)
@@ -90,7 +114,6 @@ class RetrieveRankingInfoView(View):
     def post(self, request):
         c_id = request.POST['c_id']
         s_id = request.POST['s_id']
-        day = request.POST['day']
         
         _ranking = U.get_last_available_ranking(c_id, s_id)
 
@@ -103,7 +126,7 @@ class RetrieveRankingInfoView(View):
             line = []
             for k,v in l.items():
                 line.append(team.Team.objects.get(pk=k).Name.upper())
-                for _,_v in v.items():
+                for _v in v.values():
                     line.append(float(_v)) 
             lines.append(line)
 

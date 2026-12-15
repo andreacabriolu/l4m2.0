@@ -1,0 +1,93 @@
+<section class="formation-reminder-section">
+
+    <div class="formation-reminder">
+
+        <div class="formation-reminder-content">
+
+            <div class="formation-reminder-heading">
+
+                <div class="formation-reminder-icon">
+                    <i class="bi bi-clipboard2-check"></i>
+                </div>
+
+                <div class="formation-reminder-heading-text">
+
+                    <span class="formation-reminder-eyebrow">
+                        PROMEMORIA · GIORNATA {{ dashboard_data.day }}
+                    </span>
+
+                    <h2>Non dimenticare le formazioni!</h2>
+
+                </div>
+
+            </div>
+
+            <div class="formation-reminder-list">
+            {% for competition, status in dashboard_data.reminders.items %}
+            {% if status.lup_missing or status.et_missing or status.penalties_missing %}
+
+            <div class="formation-reminder-item">
+
+                <span class="formation-reminder-competition">
+                    {{ competition }}
+                </span>
+
+                <div class="formation-reminder-tags">
+
+                    {% if status.lineup_missing %}
+                    <span class="reminder-tag reminder-tag--lineup">
+                        Formazione
+                    </span>
+                    {% else %}
+                    {% if status.et_missing %}
+                    <span class="reminder-tag reminder-tag--overtime">
+                        Supplementari
+                    </span>
+                    {% endif %}
+
+                    {% if status.penalties_missing %}
+                    <span class="reminder-tag reminder-tag--penalties">
+                        Rigori
+                    </span>
+                    {% endif %}
+                    {% endif %}
+
+                </div>
+            </div>
+
+
+            <!-- <div class="formation-reminder-item">
+
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+
+                                        <span>{{ competition }}</span>
+
+                                        <span class="formation-reminder-status">
+                                            Da schierare
+                                        </span>
+
+                                    </div> -->
+
+            {% endif %}
+            {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="formation-reminder-action">
+
+            <a href="{% url 'l4m:lineup' %}"
+               class="formation-reminder-button">
+
+                <span>Schiera formazione</span>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
