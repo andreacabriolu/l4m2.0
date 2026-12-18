@@ -1694,3 +1694,77 @@
     letter-spacing: 0.025em;
     font-variant-numeric: tabular-nums;
 }
+
+/* Contenitore dello switch */
+#rankingSeriesSwitch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    padding: 0.45rem;
+    margin-top: 1rem;
+
+    background: #243444;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.15),
+        0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Singoli pulsanti */
+#rankingSeriesSwitch .ranking-series-btn {
+    padding: 0.65rem 1.15rem;
+
+    color: #aab8c7;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 0.82rem;
+    font-weight: 750;
+    letter-spacing: 0.025em;
+
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover */
+#rankingSeriesSwitch .ranking-series-btn:hover {
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* Serie selezionata */
+#rankingSeriesSwitch .ranking-series-btn.active {
+    color: #192633;
+    background: #eabf64;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
+}
+
+/* Accessibilità */
+#rankingSeriesSwitch .ranking-series-btn:focus-visible {
+    outline: 2px solid #eabf64;
+    outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    #rankingSeriesSwitch {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    #rankingSeriesSwitch .ranking-series-btn {
+        flex: 1;
+        padding: 0.7rem 0.65rem;
+        text-align: center;
+    }
+}

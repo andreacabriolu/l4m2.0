@@ -34,7 +34,7 @@ class DashboardView(LoginRequiredMixin, View):
         if main_league_competition is None:
             return None
 
-        main_league_series = U.get_my_series(teamid=my_team['id'], competitionid=main_league_competition.id)
+        main_league_series = U.get_all_series(competitionid=main_league_competition.id)
 
         reminders = DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)
 

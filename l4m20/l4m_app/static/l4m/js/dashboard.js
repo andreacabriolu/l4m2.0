@@ -612,6 +612,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             loadRanking();
         }
 
+        renderSeriesSwitch();
+
         renderOtherLeagueRankings();
 
 
