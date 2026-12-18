@@ -38,12 +38,10 @@ class DashboardView(LoginRequiredMixin, View):
 
         reminders = DU.get_reminders(teamid=my_team['id'], active_series=my_lineup_series, day=current_day)
 
-        show_reminders = (reminders is not None 
-                          and len(reminders) > 0
-                          and any(reminders.values())
-                          and not day_already_started
+        show_reminders = (any(v for d in reminders.values() for v in d.values()) 
+                        and not day_already_started
         )
-
+        
         dashboard_data = {
             'day': current_day,
             'current_season': current_season.Name,
